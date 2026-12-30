@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102743">
+  <title>InvestNusa | Investasi dan tenaga kerja Indonesia · Triwulan IV 2025</title>
+  <link rel="icon" href="assets/investnusa/mark.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="assets/investnusa/chart.umd.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+    <symbol id="bank" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5H2zm3 3v7m5-7v7m4-7v7m5-7v7M2 21h20"/></symbol>
+    <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2c0-6 14-6 14 0v2M16 4a4 4 0 0 1 0 8m3 3q3 1 3 5"/></symbol>
+    <symbol id="bars" viewBox="0 0 24 24"><path d="M3 21h18M5 17v-5m7 5V3m7 14V8" stroke-width="2.5"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  </svg>
+  <header><div class="wrap row">
+    <div class="brand"><img src="assets/investnusa/mark.svg" width="36" height="36" alt="">InvestNusa</div>
+    <div class="date"><svg aria-hidden="true"><use href="#date"/></svg>Triwulan IV 2025</div>
+  </div></header>
+  <main class="wrap">
+    <h1>Realisasi investasi dan tenaga kerja</h1>
+    <p class="sub">Indonesia <span>·</span> Oktober–Desember 2025</p>
+    <noscript>Aktifkan JavaScript untuk menampilkan grafik.</noscript>
+    <div id="progress" role="status">Memuat data BKPM…</div>
+    <div id="dashboard" hidden>
+      <div class="filters" role="group" aria-label="Filter dashboard">
+        <label>Provinsi<span class="field"><svg aria-hidden="true"><use href="#pin"/></svg><select id="province"><option value="">Semua provinsi</option></select><svg aria-hidden="true"><use href="#down"/></svg></span></label>
+        <label>Sektor usaha<span class="field"><svg aria-hidden="true"><use href="#grid"/></svg><select id="sector"><option value="">Semua sektor</option></select><svg aria-hidden="true"><use href="#down"/></svg></span></label>
+        <label>Asal modal<span class="field"><svg aria-hidden="true"><use href="#bank"/></svg><select id="capital"><option value="">Semua modal</option><option>PMA</option><option>PMDN</option></select><svg aria-hidden="true"><use href="#down"/></svg></span></label>
+        <button type="button" id="reset"><svg aria-hidden="true"><use href="#undo"/></svg>Atur ulang</button>
+      </div>
+      <div class="cards" aria-label="Indikator utama" aria-live="polite">
+        <article><div>Total investasi<svg aria-hidden="true"><use href="#bars"/></svg></div><strong id="total">—</strong><small id="scope"></small></article>
+        <article><div>PMA<svg aria-hidden="true"><use href="#globe"/></svg></div><strong id="pma">—</strong><small>Penanaman modal asing</small></article>
+        <article><div>PMDN<svg aria-hidden="true"><use href="#bank"/></svg></div><strong id="pmdn">—</strong><small>Penanaman modal dalam negeri</small></article>
+        <article><div>Tenaga kerja<svg aria-hidden="true"><use href="#people"/></svg></div><strong id="workers">—</strong><small>Orang terserap</small></article>
+      </div>
+      <div class="row controls">
+        <div id="context" role="status"></div>
+        <div class="switch" role="group" aria-label="Batas peringkat">
+          <button id="top5" aria-pressed="true">Top 5</button><button id="top10" aria-pressed="false">Top 10</button>
+        </div>
+      </div>
+      <div class="charts">
+        <section>
+          <h2>Investasi per provinsi</h2><p>Triliun rupiah</p>
+          <div class="ranking"><canvas id="investment" aria-hidden="true"></canvas><div class="labels"></div></div>
+          <div class="note"></div>
+        </section>
+        <section>
+          <h2>Tenaga kerja per provinsi</h2><p>Orang terserap</p>
+          <div class="ranking"><canvas id="labour" aria-hidden="true"></canvas><div class="labels"></div></div>
+          <div class="note"></div>
+        </section>
+        <section>
+          <h2>Asal modal</h2><p>Porsi nilai investasi PMA dan PMDN</p>
+          <div class="split"><div class="circle"><canvas id="origin" aria-hidden="true"></canvas></div><div class="legend"></div></div>
+        </section>
+        <section>
+          <h2>Lokasi proyek</h2><p>Porsi nilai investasi di Jawa dan luar Jawa</p>
+          <div class="split"><div class="circle"><canvas id="region" aria-hidden="true"></canvas></div><div class="legend"></div></div>
+        </section>
+        <section>
+          <h2>Investasi per sektor</h2><p>Triliun rupiah</p>
+          <div class="ranking"><canvas id="industries" aria-hidden="true"></canvas><div class="labels"></div></div>
+          <div class="note"></div>
+        </section>
+        <section>
+          <h2>Investasi dan penyerapan tenaga kerja</h2><p id="dots">Satu titik per provinsi</p>
+          <div class="scatter"><canvas id="relation" role="img" aria-label="Investasi dan penyerapan tenaga kerja per provinsi. Nilai lengkap tersedia pada tabel di bawah."></canvas></div>
+          <div class="note" id="pointInfo"></div>
+        </section>
+      </div>
+      <details><summary>Tabel perbandingan seluruh provinsi</summary>
+        <table><thead><tr><th>Provinsi</th><th>Investasi (Rp)</th><th>Tenaga kerja (orang)</th></tr></thead><tbody id="table"></tbody></table>
+      </details>
+    </div>
+  </main>
+  <footer class="wrap row"><a href="https://data.bkpm.go.id/dataset-detail/data-realisasi-investasi-triwulan-iv-tahun-2025-szexEQe" target="_blank" rel="noopener noreferrer">Sumber data · Kementerian Investasi dan Hilirisasi/BKPM <svg aria-hidden="true"><use href="#next"/></svg></a><span>LKPM · Triwulan IV 2025</span></footer>
+</body>
+</html>
