@@ -2,7 +2,7 @@
 
 > InvestNusa menyajikan realisasi investasi dan penyerapan tenaga kerja Indonesia menurut provinsi dan sektor usaha berdasarkan data Kementerian Investasi dan Hilirisasi/BKPM untuk Triwulan IV 2025.
 
-**Demo publik** — [Isi dengan URL produksi Vercel setelah diuji]
+**Demo publik** — [InvestNusa](https://investnusa.vercel.app/)
 
 Proyek Akhir CAK4XBB3 Visualisasi Data · Telkom University
 
@@ -55,8 +55,8 @@ Buka [dashboard lokal](http://127.0.0.1:8000/) di browser. Gunakan server lokal 
 
 | Nama lengkap | NIM |
 |---|---|
-| [Nama anggota 1] | [NIM 1] |
-| [Nama anggota 2] | [NIM 2] |
-| [Nama anggota 3] | [NIM 3] |
-| [Nama anggota 4] | [NIM 4] |
-| [Nama anggota 5] | [NIM 5] |
+| Muhammad Zaki Fauzan | 2311102084 |
+| Ahmad Tegar Kahfi A. | 2311102083 |
+| Naufal Adika Azmi | 2311102086 |
+| Wildan Fachri Dzulfikar | 2311102107 |
+| Fajar Ario Abdillah | 2311102114 |
